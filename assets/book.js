@@ -1,6 +1,7 @@
 /* AI Infrastructure — reading-site behaviour.
  * Dependency-free: mobile nav, dark-mode toggle, on-page TOC scroll-spy,
- * KaTeX typesetting, per-block copy buttons and a figure lightbox.
+ * per-block copy buttons and a figure lightbox. Math ships pre-compiled as
+ * MathML in the HTML, so there is no client-side math library to load or run.
  */
 (function () {
   "use strict";
@@ -196,18 +197,6 @@
     });
   }
 
-  /* ---------------------------------------------------------- math ------ */
-  function renderMath() {
-    if (typeof window.renderMathInElement !== "function") return;
-    window.renderMathInElement(doc.body, {
-      delimiters: [
-        { left: "\\[", right: "\\]", display: true },
-        { left: "\\(", right: "\\)", display: false },
-      ],
-      throwOnError: false,
-    });
-  }
-
   function ready(fn) {
     if (doc.readyState === "loading") {
       doc.addEventListener("DOMContentLoaded", fn);
@@ -224,11 +213,4 @@
     wireCopyButtons();
     wireLightbox();
   });
-
-  // KaTeX loads with `defer` after this file; wait for the window load event.
-  if (doc.readyState === "complete") {
-    renderMath();
-  } else {
-    window.addEventListener("load", renderMath);
-  }
 })();

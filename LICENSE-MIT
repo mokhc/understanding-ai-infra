@@ -3,9 +3,11 @@ MIT License
 Copyright (c) 2026 mokhc
 
 This license applies to the website source code only: build_site.py, the files
-under assets/ (book.css, book.js, logo.svg), and the HTML templates emitted by
-the builder. The book's text and figures remain under the Apache License 2.0 in
-the root LICENSE file, Copyright (c) 2026 Bojie Li.
+under assets/ (book.css, book.js, logo.svg), tools/mathml.mjs, and the HTML
+templates emitted by the builder. The book's text and figures remain under the
+Apache License 2.0 in the root LICENSE file, Copyright (c) 2026 Bojie Li. The
+vendored tools/webc-math.mjs is a separate work under the MulanPSL-2.0 license
+(https://license.coscl.org.cn/MulanPSL2).
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
